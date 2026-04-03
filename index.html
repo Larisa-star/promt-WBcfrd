@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LariaM."Promt WB-card"</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--np:#ff2d7b;--nc:#00f0ff;--nv:#b44dff;--ng:#39ff14;--no:#ff9f1c;--db:#08080d;--dc:#10101a;--di:#181828;--dbr:#262640;--tm:#d8d8f0;--td:#7878a0;--tb:#fff;--r:8px}
+body{font-family:'Inter',sans-serif;background:var(--db);color:var(--tm);min-height:100vh;overflow-x:hidden}
+::selection{background:var(--nv);color:#fff}
+::-webkit-scrollbar{width:6px}::-webkit-scrollbar-track{background:var(--dc)}::-webkit-scrollbar-thumb{background:var(--nv);border-radius:3px}
+.wrap{max-width:1100px;margin:0 auto;padding:16px}
+/* HEADER */
+.hdr{text-align:center;padding:32px 0 18px;position:relative}
+.hdr .brand{font-family:'Orbitron';font-size:13px;letter-spacing:6px;color:var(--nv);text-transform:uppercase}
+.hdr h1{font-family:'Orbitron';font-size:clamp(22px,5vw,40px);background:linear-gradient(135deg,var(--np),var(--nv),var(--nc));-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin:6px 0}
+.hdr .sub{color:var(--td);font-size:13px;max-width:600px;margin:0 auto}
+.badge{display:inline-block;font-family:'JetBrains Mono';font-size:10px;padding:4px 12px;border:1px solid var(--nv);color:var(--nv);border-radius:20px;margin-top:8px}
+/* ABOUT HERO */
+.about-hero{background:linear-gradient(135deg,rgba(180,77,255,.08),rgba(0,240,255,.06));border:1px solid var(--dbr);border-radius:var(--r);padding:28px;margin:18px 0;text-align:center}
+.ah-badge{display:inline-block;font-family:'JetBrains Mono';font-size:10px;padding:4px 14px;border:1px solid var(--ng);color:var(--ng);border-radius:20px;margin-bottom:12px;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.6}}
+.about-hero h2{font-family:'Orbitron';font-size:clamp(16px,3vw,22px);color:var(--nc);margin-bottom:10px}
+.about-hero p{color:var(--td);font-size:13px;max-width:700px;margin:0 auto 10px}
+.feat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:16px}
+.feat-card{background:var(--dc);border:1px solid var(--dbr);border-radius:var(--r);padding:14px;text-align:left}
+.feat-card b{color:var(--nc);font-size:12px;font-family:'Orbitron'}
+.feat-card p{color:var(--td);font-size:12px;margin-top:4px}
+/* RULES BANNER */
+.rban{background:rgba(255,45,123,.06);border:1px solid rgba(255,45,123,.2);border-radius:var(--r);padding:14px 18px;margin-bottom:14px;font-size:12px;color:var(--td)}
+.rban b{color:var(--np)}
+/* TABS */
+.tabs{display:flex;gap:2px;overflow-x:auto;padding-bottom:4px;flex-wrap:wrap}
+.tabs button{font-family:'Orbitron';font-size:10px;padding:8px 13px;background:var(--dc);border:1px solid var(--dbr);color:var(--td);cursor:pointer;border-radius:var(--r) var(--r) 0 0;white-space:nowrap;transition:.2s}
+.tabs button.active{background:var(--di);color:var(--nc);border-bottom-color:var(--di)}
+.tabs button:hover{color:var(--nc)}
+/* PANEL */
+.panel{background:var(--dc);border:1px solid var(--dbr);border-radius:0 0 var(--r) var(--r);padding:20px}
+.tc{display:none}.tc.active{display:block}
+/* FORM */
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fg.c1{grid-template-columns:1fr}
+.fi{display:flex;flex-direction:column}
+.fi label{font-family:'Orbitron';font-size:9px;color:var(--nv);margin-bottom:3px;letter-spacing:1px}
+.fi input,.fi select,.fi textarea{font-family:'Inter';font-size:13px;padding:9px 11px;background:var(--di);border:1px solid var(--dbr);color:var(--tm);border-radius:var(--r);outline:none;transition:.2s}
+.fi input:focus,.fi select:focus,.fi textarea:focus{border-color:var(--nc);box-shadow:0 0 8px rgba(0,240,255,.15)}
+.fi textarea{resize:vertical;min-height:50px}
+/* BUTTONS */
+.btn{font-family:'Orbitron';font-size:11px;padding:12px 24px;border:none;border-radius:var(--r);cursor:pointer;transition:.2s;margin-top:8px;letter-spacing:1px}
+.btn-pk{background:linear-gradient(135deg,var(--np),var(--nv));color:#fff}
+.btn-cy{background:linear-gradient(135deg,var(--nc),var(--nv));color:#fff}
+.btn-gn{background:linear-gradient(135deg,var(--ng),var(--nc));color:#111}
+.btn-tr{background:linear-gradient(135deg,var(--np),var(--nc),var(--nv));color:#fff;font-size:13px;padding:14px 30px}
+.btn:hover{transform:translateY(-1px);box-shadow:0 4px 20px rgba(180,77,255,.3)}
+.btn-sm{font-size:9px;padding:6px 12px;margin:4px 2px}
+/* ACCORDION */
+.acc-toggle{font-family:'Orbitron';font-size:10px;color:var(--nc);cursor:pointer;margin:10px 0 6px;user-select:none}
+.acc-body{display:none}.acc-body.open{display:block}
+/* CHIPS */
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chip{font-size:11px;padding:6px 12px;background:var(--di);border:1px solid var(--dbr);color:var(--td);border-radius:20px;cursor:pointer;transition:.2s}
+.chip.on{border-color:var(--nc);color:var(--nc);background:rgba(0,240,255,.08)}
+/* PRESETS GRID */
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.pcard{background:var(--di);border:1px solid var(--dbr);border-radius:var(--r);padding:12px;cursor:pointer;transition:.2s;text-align:center}
+.pcard:hover{border-color:var(--nc);transform:translateY(-2px);box-shadow:0 4px 16px rgba(0,240,255,.1)}
+.pcard .emoji{font-size:28px}
+.pcard .pname{font-family:'Orbitron';font-size:10px;color:var(--nc);margin-top:4px}
+.pcard .pcat{font-size:10px;color:var(--td)}
+/* OUTPUT */
+.out-sec{margin-top:18px;display:none}
+.out-sec.show{display:block}
+.out-tabs{display:flex;gap:2px;flex-wrap:wrap;margin-bottom:0}
+.out-tab{font-size:10px;padding:6px 12px;background:var(--dc);border:1px solid var(--dbr);color:var(--td);cursor:pointer;border-radius:var(--r) var(--r) 0 0}
+.out-tab.active{background:var(--di);color:var(--nc)}
+.out-pane{display:none;background:var(--di);border:1px solid var(--dbr);border-radius:0 0 var(--r) var(--r);padding:16px;position:relative}
+.out-pane.active{display:block}
+.out-pane pre{font-family:'JetBrains Mono';font-size:12px;white-space:pre-wrap;color:var(--tm);line-height:1.6}
+.out-pane .copy-b{position:absolute;top:8px;right:8px;font-size:9px;padding:4px 10px;background:var(--nv);color:#fff;border:none;border-radius:4px;cursor:pointer}
+/* WARN */
+.warn{background:rgba(255,159,28,.08);border:1px solid rgba(255,159,28,.3);border-radius:var(--r);padding:10px;margin-top:10px;font-size:11px;color:var(--no)}
+/* CHECKLIST */
+.cl-item{display:flex;align-items:center;gap:8px;padding:8px;border-bottom:1px solid var(--dbr);font-size:12px;cursor:pointer}
+.cl-item:hover{background:rgba(0,240,255,.03)}
+.cl-item input{accent-color:var(--ng)}
+#clRes{font-family:'Orbitron';font-size:12px;margin-top:10px;text-align:center}
+/* INFOGRAPHIC IDEAS */
+.idea-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px;margin-top:10px}
+.idea-card{background:var(--dc);border:1px solid var(--dbr);border-radius:var(--r);padding:12px}
+.idea-card b{color:var(--nc);font-size:11px}
+.idea-card p{color:var(--td);font-size:11px;margin-top:4px}
+/* TOAST */
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--nv);color:#fff;padding:10px 24px;border-radius:var(--r);font-size:12px;z-index:9999;opacity:0;transition:.3s;pointer-events:none}
+.toast.show{opacity:1}
+/* FOOTER */
+.ftr{text-align:center;padding:24px 0;border-top:1px solid var(--dbr);margin-top:24px}
+.ftr .fb{font-family:'Orbitron';font-size:14px;background:linear-gradient(135deg,var(--np),var(--nv),var(--nc));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.ftr p{color:var(--td);font-size:11px;margin-top:4px}
+.ftr a{color:var(--nc);text-decoration:none}
+/* RESPONSIVE */
+@media(max-width:700px){.fg{grid-template-columns:1fr}.pgrid{grid-template-columns:repeat(auto-fill,minmax(120px,1fr))}.feat-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<!-- HEADER -->
+<header class="hdr">
+<div class="brand">LariaM</div>
+<h1>"Promt WB-card"</h1>
+<p class="sub">Автономный генератор промтов, SEO‑текстов и инфографики для Wildberries 2026 · Nano Banana</p>
+<div class="badge">v4.2 · OFFLINE AUTONOMOUS · 3‑IN‑1 · 26 ШАБЛОНОВ · WB 2026</div>
+</header>
+
+<!-- TABS -->
+<nav class="tabs" id="tabs">
+<button class="tab-btn active" data-t="about">О приложении</button>
+<button class="tab-btn" data-t="triple">⚡ 3-в-1</button>
+<button class="tab-btn" data-t="main">Фото</button>
+<button class="tab-btn" data-t="infographic">Инфографика</button>
+<button class="tab-btn" data-t="cardtext">Текст карточки</button>
+<button class="tab-btn" data-t="carousel">Карусель</button>
+<button class="tab-btn" data-t="presets">Шаблоны (26)</button>
+<button class="tab-btn" data-t="checklist">Чек‑лист</button>
+</nav>
+
+<div class="panel">
+<!-- ===== ABOUT ===== -->
+<div class="tc active" id="tab-about">
+<div class="about-hero">
+<div class="ah-badge">✦ Работает автономно · без GPT · без API · без интернета ✦</div>
+<h2>Полностью автономный генератор промтов<br>для карточек Wildberries 2026</h2>
+<p><b>LariaM."Promt WB-card"</b> — это автономное HTML‑приложение, которое работает прямо в вашем браузере. Ему не нужен ChatGPT, OpenAI API, сервер или даже подключение к интернету. Вся логика генерации встроена в код и выполняется локально на вашем устройстве.</p>
+<p>Приложение создаёт готовые промты для нейросети <b>Nano Banana</b>, оптимизированные под требования Wildberries 2026, а также генерирует SEO‑заголовки, описания, буллеты преимуществ, характеристики, ключевые слова и идеи слайдов инфографики — всё за один клик.</p>
+</div>
+<div class="feat-grid">
+<div class="feat-card"><b>⚡ 3‑в‑1 ГЕНЕРАЦИЯ</b><p>Одна форма → промт фото, SEO‑заголовок + описание и промты всех слайдов инфографики. Экономит 80% времени.</p></div>
+<div class="feat-card"><b>🎨 NANO BANANA ПРОМТЫ</b><p>Структурированные промты (тип кадра, объект, освещение, камера, формат) по официальному гайду Nano Banana для фотореалистичной генерации.</p></div>
+<div class="feat-card"><b>📝 SEO‑ТЕКСТЫ</b><p>Заголовки с ключевыми словами, описания из 2–3 абзацев, 5–7 буллетов преимуществ, таблица характеристик, SEO‑ключи — по правилам WB.</p></div>
+<div class="feat-card"><b>📊 ИНФОГРАФИКА</b><p>Генерация 5–8 идей для слайдов карусели: состав, сравнение, сценарии, размеры, комплектация, отзывы, выгоды, гарантия.</p></div>
+<div class="feat-card"><b>🔒 WB 2026 КОМПЛАЕНС</b><p>Встроенная проверка запрещённых слов (лучший, №1, гарантируем, скидка, акция). Формат 3:4 (900×1200). Закон 168‑ФЗ. Без кликбейта.</p></div>
+<div class="feat-card"><b>📦 26 ШАБЛОНОВ</b><p>Готовые пресеты для топовых категорий WB: электроника, одежда, косметика, дом, спорт, детские. Автозаполнение всех полей.</p></div>
+<div class="feat-card"><b>🚀 OFFLINE / АВТОНОМНО</b><p>Работает без сервера, без GPT, без API. Один HTML‑файл — открыл в браузере и работаешь. Полная приватность данных.</p></div>
+<div class="feat-card"><b>📋 ЭКСПОРТ И КОПИРОВАНИЕ</b><p>Копируй каждый блок отдельно или экспортируй всё в .txt файл. Горячая клавиша Ctrl+Enter для быстрой генерации.</p></div>
+</div>
+<div class="rban" style="margin-top:16px">
+<b>Правила WB 2026 — интегрированы:</b> Запрещённые слова и обещания автоматически проверяются. Формат изображений 3:4 (900×1200 px, sRGB). Закон 168‑ФЗ — дубляж иностранных надписей на русском. Без водяных знаков, логотипов сторонних брендов, контактных данных на фото. До 30 фото и 1 видео на карточку.<br><br>
+<b>AI‑роль эксперта:</b> Ты — эксперт по карточкам WB. Создаёшь SEO‑заголовки, структурированные описания, буллеты выгод, характеристики, ключевые слова. Без кликбейта. Без «лучший», «№1», «гарантируем 100%». Без медицинских обещаний. Кратко, конкретно, коммерчески.
+</div>
+</div>
+
+<!-- ===== 3-IN-1 ===== -->
+<div class="tc" id="tab-triple">
+<h3 style="font-family:'Orbitron';font-size:14px;color:var(--nc);margin-bottom:12px">⚡ Генерация 3-в-1: Фото + Заголовок + Инфографика</h3>
+<div class="fg">
+<div class="fi"><label>ТОВАР *</label><input id="t_prod" placeholder="Смарт‑часы, кроссовки, сыворотка…"></div>
+<div class="fi"><label>БРЕНД</label><input id="t_brand" placeholder="Название бренда"></div>
+<div class="fi"><label>ЦВЕТ / ВАРИАНТ</label><input id="t_color" placeholder="Чёрный, розовый…"></div>
+<div class="fi"><label>КАТЕГОРИЯ</label>
+<select id="t_cat"><option value="electronics">Электроника</option><option value="clothing">Одежда</option><option value="beauty">Красота</option><option value="home">Дом и сад</option><option value="sport">Спорт</option><option value="kids">Детские товары</option><option value="food">Продукты</option><option value="auto">Авто</option><option value="pet">Зоотовары</option><option value="other">Другое</option></select></div>
+</div>
+<div class="fg c1">
+<div class="fi"><label>КЛЮЧЕВЫЕ ОСОБЕННОСТИ (через запятую)</label><input id="t_feat" placeholder="Водонепроницаемые, AMOLED, 7 дней батарея…"></div>
+<div class="fi"><label>4 УТП (УНИКАЛЬНЫЕ ПРЕИМУЩЕСТВА)</label><textarea id="t_utp" rows="2" placeholder="1) … 2) … 3) … 4) …"></textarea></div>
+<div class="fi"><label>ЦЕЛЕВАЯ АУДИТОРИЯ</label><input id="t_aud" placeholder="Женщины 25-40, спортсмены, студенты…"></div>
+<div class="fi"><label>ПРОБЛЕМА, КОТОРУЮ РЕШАЕТ</label><input id="t_prob" placeholder="Сухость кожи, неудобный старый рюкзак…"></div>
+</div>
+<div class="fg">
+<div class="fi"><label>МАТЕРИАЛ / СОСТАВ</label><input id="t_mat" placeholder="Силикон, хлопок 100%, нержавеющая сталь…"></div>
+<div class="fi"><label>КОМПЛЕКТАЦИЯ</label><input id="t_bundle" placeholder="Часы, ремешок, кабель, коробка…"></div>
+<div class="fi"><label>СТИЛЬ ФОТО</label>
+<select id="t_style"><option value="studio">Студийная съёмка</option><option value="lifestyle">Lifestyle</option><option value="flat">Flat lay</option><option value="macro">Макро</option><option value="model">На модели</option><option value="ambient">Атмосферная</option></select></div>
+<div class="fi"><label>ФОН</label>
+<select id="t_bg"><option value="white">Белый</option><option value="gradient">Градиент</option><option value="marble">Мрамор</option><option value="wood">Дерево</option><option value="fabric">Ткань</option><option value="nature">Природа</option><option value="studio-dark">Тёмная студия</option><option value="pastel">Пастель</option><option value="concrete">Бетон</option><option value="custom">Свой вариант</option></select></div>
+<div class="fi"><label>ОСВЕЩЕНИЕ</label>
+<select id="t_light"><option value="soft">Мягкое рассеянное</option><option value="dramatic">Драматичное боковое</option><option value="ring">Кольцевой свет</option><option value="natural">Естественный дневной</option><option value="backlight">Контровой</option><option value="warm">Тёплое ламповое</option></select></div>
+<div class="fi"><label>СЛАЙДОВ КАРУСЕЛИ</label>
+<select id="t_slides"><option value="5">5</option><option value="6" selected>6</option><option value="7">7</option><option value="8">8</option></select></div>
+</div>
+<div class="acc-toggle" onclick="toggleAcc('t_adv')">▸ Дополнительные настройки</div>
+<div class="acc-body" id="t_adv">
+<div class="fg">
+<div class="fi"><label>РАКУРС</label>
+<select id="t_angle"><option value="front">Фронтальный</option><option value="34">Три четверти</option><option value="top">Сверху</option><option value="low">Снизу</option><option value="side">Боковой</option></select></div>
+<div class="fi"><label>ШРИФТ ИНФОГРАФИКИ</label>
+<select id="t_font"><option value="sans">Современный без засечек</option><option value="serif">Классический с засечками</option><option value="display">Декоративный</option><option value="mono">Моноширинный</option></select></div>
+<div class="fi"><label>ЦВЕТОВАЯ ПАЛИТРА</label><input id="t_palette" placeholder="Белый + золотой, минимализм…"></div>
+<div class="fi"><label>ДОПОЛНИТЕЛЬНЫЕ УКАЗАНИЯ</label><input id="t_extra" placeholder="Без людей, добавить тень, текстура крупно…"></div>
+</div>
+</div>
+<div style="text-align:center;margin-top:14px">
+<button class="btn btn-tr" onclick="genTriple()">⚡ СГЕНЕРИРОВАТЬ 3-В-1</button>
+<button class="btn btn-sm btn-pk" onclick="clearAll()">✕ Очистить</button>
+<button class="btn btn-sm btn-cy" onclick="exportAll()">↓ Экспорт .txt</button>
+</div>
+</div>
+
+<!-- ===== MAIN PHOTO ===== -->
+<div class="tc" id="tab-main">
+<h3 style="font-family:'Orbitron';font-size:13px;color:var(--nc);margin-bottom:10px">Промт главного фото</h3>
+<div class="fg">
+<div class="fi"><label>ТОВАР</label><input id="m_prod" placeholder="Название товара"></div>
+<div class="fi"><label>ЦВЕТ</label><input id="m_color"></div>
+<div class="fi"><label>СТИЛЬ</label><select id="m_style"><option value="studio">Студия</option><option value="lifestyle">Lifestyle</option><option value="flat">Flat lay</option><option value="macro">Макро</option></select></div>
+<div class="fi"><label>ФОН</label><select id="m_bg"><option value="white">Белый</option><option value="gradient">Градиент</option><option value="marble">Мрамор</option><option value="wood">Дерево</option></select></div>
+<div class="fi"><label>ОСВЕЩЕНИЕ</label><select id="m_light"><option value="soft">Мягкое</option><option value="dramatic">Драматичное</option><option value="natural">Естественное</option></select></div>
+<div class="fi"><label>УТП</label><textarea id="m_utp" rows="2" placeholder="Перечислите преимущества"></textarea></div>
+</div>
+<button class="btn btn-pk" onclick="genMain()">⚡ Сгенерировать промт фото</button>
+</div>
+
+<!-- ===== INFOGRAPHIC ===== -->
+<div class="tc" id="tab-infographic">
+<h3 style="font-family:'Orbitron';font-size:13px;color:var(--nc);margin-bottom:10px">Полный контент: SEO + Инфографика + Промты</h3>
+<div class="fg">
+<div class="fi"><label>ТОВАР</label><input id="i_prod" placeholder="Название товара"></div>
+<div class="fi"><label>БРЕНД</label><input id="i_brand"></div>
+<div class="fi"><label>ОСОБЕННОСТИ</label><input id="i_feat" placeholder="Через запятую"></div>
+<div class="fi"><label>АУДИТОРИЯ</label><input id="i_aud" placeholder="Для кого?"></div>
+<div class="fi"><label>ПРОБЛЕМА</label><input id="i_prob" placeholder="Какую проблему решает?"></div>
+<div class="fi"><label>ТОНАЛЬНОСТЬ</label>
+<select id="i_tone"><option value="neutral">Нейтральная</option><option value="friendly">Дружелюбная</option><option value="premium">Премиальная</option><option value="youth">Молодёжная</option><option value="expert">Экспертная</option></select></div>
+</div>
+<button class="btn btn-cy" onclick="genInfographic()">⚡ Сгенерировать полный контент</button>
+</div>
+
+<!-- ===== CARD TEXT ===== -->
+<div class="tc" id="tab-cardtext">
+<h3 style="font-family:'Orbitron';font-size:13px;color:var(--nc);margin-bottom:10px">Текст карточки товара</h3>
+<div class="fg">
+<div class="fi"><label>ТОВАР</label><input id="x_prod" placeholder="Название"></div>
+<div class="fi"><label>ОСОБЕННОСТИ</label><input id="x_feat" placeholder="Через запятую"></div>
+<div class="fi"><label>ТОНАЛЬНОСТЬ</label>
+<select id="x_tone"><option value="neutral">Нейтральная</option><option value="friendly">Дружелюбная</option><option value="premium">Премиальная</option></select></div>
+<div class="fi"><label>СТИЛЬ ОПИСАНИЯ</label>
+<select id="x_mode"><option value="benefit">Фокус на выгодах</option><option value="story">Мини‑история</option><option value="problem">Проблема → решение</option><option value="tech">Технический</option></select></div>
+</div>
+<button class="btn btn-gn" onclick="genCardText()">⚡ Сгенерировать текст</button>
+</div>
+
+<!-- ===== CAROUSEL ===== -->
+<div class="tc" id="tab-carousel">
+<h3 style="font-family:'Orbitron';font-size:13px;color:var(--nc);margin-bottom:10px">Промты карусели (слайды)</h3>
+<p style="font-size:12px;color:var(--td);margin-bottom:8px">Выберите типы слайдов:</p>
+<div class="chips" id="carChips"></div>
+<div class="fg">
+<div class="fi"><label>ТОВАР</label><input id="c_prod" placeholder="Название"></div>
+<div class="fi"><label>ОСОБЕННОСТИ</label><input id="c_feat" placeholder="Через запятую"></div>
+</div>
+<button class="btn btn-pk" onclick="genCarousel()">⚡ Сгенерировать промты карусели</button>
+</div>
+
+<!-- ===== PRESETS ===== -->
+<div class="tc" id="tab-presets">
+<h3 style="font-family:'Orbitron';font-size:13px;color:var(--nc);margin-bottom:4px">26 готовых шаблонов для топовых товаров WB</h3>
+<p style="font-size:11px;color:var(--td);margin-bottom:12px">Нажмите на карточку → все поля заполнятся автоматически → переключитесь на вкладку «3‑в‑1» и сгенерируйте.</p>
+<div class="pgrid" id="presetGrid"></div>
+</div>
+
+<!-- ===== CHECKLIST ===== -->
+<div class="tc" id="tab-checklist">
+<h3 style="font-family:'Orbitron';font-size:13px;color:var(--nc);margin-bottom:10px">Чек‑лист WB 2026 Compliance</h3>
+<div id="clBox"></div>
+<div id="clRes"></div>
+</div>
+</div><!-- /panel -->
+
+<!-- OUTPUT -->
+<div class="out-sec" id="outSec">
+<h3 style="font-family:'Orbitron';font-size:13px;color:var(--nc);margin-bottom:6px" id="outTitle">Результат</h3>
+<div class="out-tabs" id="outTabs"></div>
+<div id="outPanes"></div>
+<div id="outWarn"></div>
+<div style="text-align:center;margin-top:10px">
+<button class="btn btn-sm btn-cy" onclick="exportAll()">↓ Экспорт всё в .txt</button>
+</div>
+</div>
+
+<!-- FOOTER -->
+<footer class="ftr">
+<div class="fb">LariaM."Promt WB-card"</div>
+<p>Автономный генератор промтов, SEO‑текстов и инфографики · Wildberries 2026 · Nano Banana</p>
+<p>Работает полностью офлайн — без GPT, без API, без серверов</p>
+<p style="margin-top:6px">Контакт: <a href="mailto:semiramida7@bk.ru">semiramida7@bk.ru</a></p>
+<p>© 2026 LariaM. Все права защищены.</p>
+</footer>
+</div><!-- /wrap -->
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ====== TABS ====== */
+document.querySelectorAll('.tab-btn').forEach(b=>b.addEventListener('click',()=>{
+document.querySelectorAll('.tab-btn').forEach(x=>x.classList.remove('active'));
+document.querySelectorAll('.tc').forEach(x=>x.classList.remove('active'));
+b.classList.add('active');
+document.getElementById('tab-'+b.dataset.t).classList.add('active');
+}));
+function switchTab(t){document.querySelector(`.tab-btn[data-t="${t}"]`).click()}
+
+/* ====== ACCORDION ====== */
+function toggleAcc(id){document.getElementById(id).classList.toggle('open')}
+
+/* ====== TOAST ====== */
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200)}
+
+/* ====== BANNED WORDS ====== */
+const banned=['лучший','лучшая','лучшее','№1','номер 1','номер один','гарантируем','гарантия 100','100% гарантия','самый лучший','единственный','абсолютный','излечивает','вылечит','лечит','панацея','чудо-средство','скидка','акция','распродажа','бесплатно','даром','халява'];
+function checkBanned(txt){const low=txt.toLowerCase();return banned.filter(w=>low.includes(w))}
+
+/* ====== MAPPINGS ====== */
+const bgM={white:'чистый белый фон',gradient:'плавный градиентный фон',marble:'фон из белого мрамора',wood:'фон из натурального дерева',fabric:'фон из мягкой ткани',nature:'природный фон с зеленью','studio-dark':'тёмный студийный фон',pastel:'нежный пастельный фон',concrete:'текстурный бетонный фон',custom:'специальный фон'};
+const lightM={soft:'мягкое рассеянное освещение с минимальными тенями',dramatic:'драматичное боковое освещение с выраженными тенями',ring:'равномерный кольцевой свет без теней',natural:'естественный дневной свет из окна',backlight:'контровой свет, создающий светящийся контур',warm:'тёплое ламповое освещение с мягким жёлтым оттенком'};
+const styleM={studio:'студийная предметная съёмка',lifestyle:'lifestyle фотография в естественной обстановке',flat:'flat lay — вид сверху, раскладка на плоскости',macro:'макросъёмка с акцентом на текстуры и детали',model:'фотография на модели в полный рост или по пояс',ambient:'атмосферная фотография с настроением'};
+const angleM={front:'фронтальный ракурс','34':'ракурс три четверти (3/4)',top:'вид сверху',low:'нижний ракурс',side:'боковой ракурс'};
+const fontM={sans:'современный шрифт без засечек',serif:'классический шрифт с засечками',display:'декоративный акцентный шрифт',mono:'технический моноширинный шрифт'};
+const toneM={neutral:'нейтральная, деловая',friendly:'дружелюбная, тёплая',premium:'премиальная, элегантная',youth:'молодёжная, энергичная',expert:'экспертная, профессиональная'};
+const modeM={benefit:'Фокус на выгодах для покупателя',story:'Мини-история: описание сценария использования',problem:'Проблема покупателя → решение через товар',tech:'Технический: акцент на характеристиках и параметрах'};
+const catM={electronics:'Электроника и гаджеты',clothing:'Одежда и обувь',beauty:'Красота и здоровье',home:'Дом и сад',sport:'Спорт и фитнес',kids:'Детские товары',food:'Продукты питания',auto:'Автотовары',pet:'Зоотовары',other:'Другое'};
+
+/* ====== SLIDE TYPES ====== */
+const slideTypes=[
+{id:'hero',label:'Главное фото'},
+{id:'benefits',label:'Преимущества'},
+{id:'specs',label:'Характеристики'},
+{id:'usage',label:'Применение'},
+{id:'compare',label:'Сравнение'},
+{id:'bundle',label:'Комплектация'},
+{id:'size',label:'Размеры'},
+{id:'reviews',label:'Отзывы'},
+{id:'lifestyle',label:'Lifestyle'},
+{id:'guarantee',label:'Гарантия / Уход'}
+];
+const carChipsEl=document.getElementById('carChips');
+slideTypes.forEach(s=>{const d=document.createElement('div');d.className='chip';d.textContent=s.label;d.dataset.id=s.id;d.addEventListener('click',()=>d.classList.toggle('on'));carChipsEl.appendChild(d)});
+
+/* ====== CHECKLIST ====== */
+const clItems=['Разрешение ≥900×1200 px (3:4)','Формат sRGB, до 10 МБ','Нет слов: лучший, №1, гарантируем, скидка, акция','Нет водяных знаков и логотипов','Товар виден полностью, не обрезан','Нейтральный фон без посторонних предметов','168‑ФЗ: иностранные надписи дублированы на русском','Нет медицинских обещаний и кликбейта','Нет контактных данных на фото','Главное фото — товар крупно на белом/светлом фоне','До 30 фото + 1 видео на карточку','Заголовок содержит SEO‑ключевые слова'];
+function renderCl(){const box=document.getElementById('clBox');box.innerHTML=clItems.map((t,i)=>`<label class="cl-item"><input type="checkbox" class="clcb" onchange="updCl()"><span>${t}</span></label>`).join('')}
+function updCl(){const all=document.querySelectorAll('.clcb'),done=[...all].filter(x=>x.checked).length;document.getElementById('clRes').innerHTML=done===all.length?'<span style="color:var(--ng)">✓ Все 12 пунктов выполнены — карточка готова!</span>':`<span style="color:var(--no)">Выполнено: ${done} / ${all.length}</span>`}
+renderCl();
+
+/* ====== 26 PRESETS ====== */
+const presets=[
+{k:'smartwatch',e:'⌚',n:'Смарт-часы',cat:'electronics',prod:'Смарт-часы с AMOLED экраном',brand:'TechPro',color:'Чёрный/серебристый',feat:'AMOLED 1.9", IP68, пульсоксиметр, 7 дней батарея, Bluetooth 5.3',utp:'1) Яркий AMOLED экран 1.9" видно на солнце 2) Защита IP68 — душ и бассейн 3) Батарея 7 дней без подзарядки 4) Пульс, кислород, шаги, сон — полный мониторинг',aud:'Мужчины и женщины 20-45, активный образ жизни',prob:'Неудобно доставать телефон на тренировке, нужен контроль здоровья',mat:'Корпус: алюминий, ремешок: силикон',bundle:'Часы, силиконовый ремешок, магнитная зарядка, инструкция'},
+{k:'headphones',e:'🎧',n:'Беспроводные наушники',cat:'electronics',prod:'TWS наушники с активным шумоподавлением',brand:'SoundMax',color:'Белый',feat:'ANC, 32 ч автономности, aptX HD, IPX5, сенсорное управление',utp:'1) Активное шумоподавление — тишина в метро 2) 32 часа с кейсом 3) Кодек aptX HD — студийный звук 4) IPX5 — тренировки под дождём',aud:'Молодёжь 18-35, студенты, офисные работники',prob:'Шум в транспорте, провода мешают',mat:'Пластик soft-touch, силиконовые амбушюры',bundle:'Наушники, кейс, USB-C кабель, 3 пары амбушюр'},
+{k:'sneakers',e:'👟',n:'Кроссовки беговые',cat:'clothing',prod:'Беговые кроссовки с амортизацией',brand:'RunFlex',color:'Серый/неон',feat:'Пена EVA, сетка Mesh, ортопедическая стелька, вес 240 г, светоотражатели',utp:'1) Амортизация EVA — бережёт колени 2) Сетка Mesh — ноги дышат 3) Вес всего 240 г 4) Светоотражатели для вечерних пробежек',aud:'Бегуны, фитнес-любители 20-50',prob:'Тяжёлые кроссовки натирают и не амортизируют',mat:'Верх: текстиль Mesh, подошва: EVA + резина',bundle:'Кроссовки, ортопедическая стелька, мешок для хранения'},
+{k:'serum',e:'💧',n:'Сыворотка для лица',cat:'beauty',prod:'Гиалуроновая сыворотка для лица',brand:'GlowSkin',color:'Прозрачный',feat:'Гиалуроновая кислота 2%, ниацинамид, витамин С, 30 мл',utp:'1) Гиалуроновая кислота 2% — глубокое увлажнение 2) Ниацинамид — ровный тон 3) Витамин С — сияние кожи 4) Лёгкая текстура — впитывается за 30 секунд',aud:'Женщины 25-55, уход за кожей',prob:'Сухость, тусклый цвет лица, мелкие морщинки',mat:'Гиалуроновая кислота, ниацинамид, аскорбиновая кислота, алоэ вера',bundle:'Сыворотка 30 мл, пипетка, инструкция'},
+{k:'backpack',e:'🎒',n:'Городской рюкзак',cat:'clothing',prod:'Городской рюкзак с USB-портом',brand:'UrbanPack',color:'Тёмно-серый',feat:'Водоотталкивающий, USB-порт, отделение для ноутбука 15.6", анатомическая спинка',utp:'1) Отделение для ноутбука 15.6" с мягкой защитой 2) USB-порт — заряжай на ходу 3) Водоотталкивающая ткань 4) Анатомическая спинка — комфорт весь день',aud:'Студенты, офисные работники 18-40',prob:'Неудобный рюкзак без защиты ноутбука',mat:'Полиэстер 600D, фурнитура YKK',bundle:'Рюкзак, USB-кабель'},
+{k:'pan',e:'🍳',n:'Сковорода антипригарная',cat:'home',prod:'Сковорода с антипригарным покрытием 26 см',brand:'ChefPro',color:'Чёрный / деревянная ручка',feat:'Покрытие Titanium+, индукция, литой алюминий, съёмная ручка',utp:'1) Титановое покрытие — готовка без масла 2) Подходит для индукции 3) Съёмная ручка — ставь в духовку 4) Литой алюминий — равномерный нагрев',aud:'Домохозяйки, любители готовить 25-60',prob:'Еда пригорает, старая сковорода поцарапана',mat:'Литой алюминий, покрытие Titanium+, бакелитовая ручка',bundle:'Сковорода, съёмная ручка, инструкция'},
+{k:'toy',e:'🧸',n:'Развивающая игрушка',cat:'kids',prod:'Развивающий сортер-куб для малышей',brand:'SmartBaby',color:'Мультиколор',feat:'12 фигур, безопасный пластик, сертификат ЕАС, от 1 года',utp:'1) 12 фигур разных форм и цветов 2) Безопасный ABS-пластик, сертификат ЕАС 3) Развивает моторику и логику 4) Яркие цвета привлекают внимание малыша',aud:'Родители детей 1-3 года',prob:'Ребёнку скучно, нужна развивающая активность',mat:'ABS-пластик, без BPA',bundle:'Куб-основа, 12 фигурок, упаковка-коробка'},
+{k:'tshirt',e:'👕',n:'Футболка oversize',cat:'clothing',prod:'Футболка oversize из хлопка',brand:'StreetWear',color:'Белый / чёрный',feat:'100% хлопок, плотность 220 г/м², оверсайз крой, двойная строчка',utp:'1) 100% хлопок 220 г/м² — плотный и мягкий 2) Оверсайз крой — стильный силуэт 3) Двойная строчка — не сядет после стирок 4) Подходит мужчинам и женщинам',aud:'Молодёжь 16-35, стритстайл',prob:'Тонкие футболки просвечивают и теряют форму',mat:'Хлопок 100%, плотность 220 г/м²',bundle:'Футболка в фирменной упаковке'},
+{k:'vacuum',e:'🔌',n:'Робот-пылесос',cat:'electronics',prod:'Робот-пылесос с влажной уборкой',brand:'CleanBot',color:'Белый',feat:'Лидар-навигация, 3000 Па, влажная уборка, приложение, 180 мин',utp:'1) Лидар — строит карту дома 2) 3000 Па мощности — собирает шерсть 3) Влажная + сухая уборка 4) 180 минут без подзарядки',aud:'Семьи с детьми и животными 25-55',prob:'Нет времени на ежедневную уборку',mat:'ABS-пластик, HEPA-фильтр',bundle:'Робот, база, салфетки, щётки, пульт'},
+{k:'cream',e:'🧴',n:'Крем для рук',cat:'beauty',prod:'Питательный крем для рук',brand:'DermaCare',color:'Персиковый тюбик',feat:'Масло ши, витамин Е, аллантоин, 75 мл, без парабенов',utp:'1) Масло ши — питание и мягкость 2) Витамин Е — защита от сухости 3) Без парабенов 4) Мгновенно впитывается без липкости',aud:'Женщины 20-60',prob:'Сухая кожа рук, особенно зимой',mat:'Масло ши, витамин Е, аллантоин, глицерин',bundle:'Крем 75 мл'},
+{k:'lamp',e:'💡',n:'Настольная LED-лампа',cat:'home',prod:'Настольная LED-лампа с диммером',brand:'LightZone',color:'Белый / серебристый',feat:'3 режима света, диммер, гибкая ножка, USB-зарядка, 10 Вт',utp:'1) 3 режима: тёплый, нейтральный, холодный 2) Плавный диммер яркости 3) Гибкая ножка — направь свет куда нужно 4) USB-порт для зарядки телефона',aud:'Студенты, офисные работники, дети-школьники',prob:'Плохое освещение утомляет глаза',mat:'Алюминий, ABS-пластик, LED 10 Вт',bundle:'Лампа, адаптер, инструкция'},
+{k:'yoga',e:'🧘',n:'Коврик для йоги',cat:'sport',prod:'Коврик для йоги TPE 183×61 см',brand:'ZenMat',color:'Лавандовый / серый',feat:'TPE 6 мм, нескользящий, двусторонний, экологичный, с ремешком',utp:'1) Нескользящий даже с влажными ладонями 2) TPE 6 мм — мягко коленям 3) Двусторонний: 2 цвета под настроение 4) Экологичный — без ПВХ и латекса',aud:'Женщины 20-50, йога, пилатес',prob:'Скользящий коврик, больно коленям на тонком',mat:'TPE (термопластичный эластомер)',bundle:'Коврик, ремешок для переноски'},
+{k:'powerbank',e:'🔋',n:'Повербанк 20000 мАч',cat:'electronics',prod:'Повербанк 20000 мАч с быстрой зарядкой',brand:'JuicePower',color:'Чёрный',feat:'20000 мАч, PD 65W, 3 выхода, LED-индикатор, авиа-одобрен',utp:'1) PD 65W — заряжает ноутбук 2) 20000 мАч — 5 зарядок смартфона 3) 3 выхода одновременно 4) Допущен в ручную кладь самолёта',aud:'Путешественники, удалёнщики 18-50',prob:'Телефон садится в дороге',mat:'Литий-полимер, корпус алюминий',bundle:'Повербанк, кабель USB-C, инструкция'},
+{k:'dress',e:'👗',n:'Платье миди',cat:'clothing',prod:'Платье миди из вискозы',brand:'ElegaStyle',color:'Изумрудный',feat:'Вискоза 100%, длина миди, V-вырез, карманы, S-XL',utp:'1) 100% вискоза — дышит и струится 2) Карманы — практичная элегантность 3) V-вырез удлиняет силуэт 4) Размеры S-XL с точной посадкой',aud:'Женщины 25-50, офис и casual',prob:'Сложно найти платье и красивое, и удобное',mat:'Вискоза 100%',bundle:'Платье в фирменном пакете'},
+{k:'knife',e:'🔪',n:'Набор ножей',cat:'home',prod:'Набор кухонных ножей 6 пр. на подставке',brand:'SharpEdge',color:'Серебристый / чёрный',feat:'Сталь 5CR15MOV, эргономичная ручка, деревянная подставка, 6 предметов',utp:'1) Сталь 5CR15MOV — долго сохраняет заточку 2) Эргономичная ручка — не скользит 3) 6 ножей для любых задач 4) Деревянная подставка в комплекте',aud:'Домохозяйки, повара-любители 25-60',prob:'Тупые ножи мнут продукты',mat:'Сталь 5CR15MOV, полипропилен, дерево',bundle:'6 ножей, деревянная подставка, коробка'},
+{k:'leggings',e:'🩳',n:'Леггинсы спортивные',cat:'sport',prod:'Спортивные леггинсы с высокой посадкой',brand:'FitForm',color:'Чёрный / графит',feat:'Компрессия, влагоотвод, высокая посадка, карман для телефона, XS-XXL',utp:'1) Компрессия — поддержка мышц 2) Влагоотвод — сухость на тренировке 3) Высокая посадка — живот подтянут 4) Скрытый карман для телефона',aud:'Женщины 18-45, фитнес, бег',prob:'Леггинсы сползают и просвечивают',mat:'Нейлон 80%, спандекс 20%',bundle:'Леггинсы в zip-пакете'},
+{k:'diffuser',e:'🌸',n:'Аромадиффузор',cat:'home',prod:'Ультразвуковой аромадиффузор',brand:'AromaZen',color:'Дерево / белый',feat:'300 мл, 7 подсветок, таймер, тихий режим <30 дБ, авто-откл',utp:'1) Ультразвук — холодный пар не обжигает 2) 7 подсветок для настроения 3) Тихий <30 дБ — не мешает сну 4) Авто-отключение при пустом баке',aud:'Женщины 20-50, уют дома',prob:'Сухой воздух, хочется уюта и аромата',mat:'ABS + PP-пластик, дерево',bundle:'Диффузор, адаптер, мерный стаканчик, инструкция'},
+{k:'wallet',e:'👛',n:'Кошелёк кожаный',cat:'clothing',prod:'Кожаный кошелёк с RFID-защитой',brand:'LeatherCraft',color:'Коричневый / чёрный',feat:'Натуральная кожа, RFID-блокировка, 12 карт, отделение для монет',utp:'1) Натуральная кожа — красиво стареет 2) RFID-блокировка — защита карт от считывания 3) 12 слотов для карт + отделение для монет 4) Компактный, помещается в карман',aud:'Мужчины 25-55',prob:'Пластиковые кошельки рвутся, карты считывают',mat:'Натуральная кожа, подкладка: текстиль',bundle:'Кошелёк в подарочной коробке'},
+{k:'blender',e:'🥤',n:'Портативный блендер',cat:'home',prod:'Портативный блендер 350 мл',brand:'MixGo',color:'Розовый / белый',feat:'350 мл, USB-C, 6 лезвий, 15 смузи на заряде, BPA-free',utp:'1) 6 лезвий — измельчает лёд и орехи 2) USB-C зарядка — 15 смузи на одной зарядке 3) 350 мл — идеальная порция 4) Без BPA — безопасный пластик',aud:'Девушки 18-40, ЗОЖ, офис',prob:'Нет времени на полноценный завтрак',mat:'Tritan BPA-free, нержавеющие лезвия',bundle:'Блендер, USB-C кабель, щётка для чистки'},
+{k:'pillow',e:'🛏️',n:'Подушка ортопедическая',cat:'home',prod:'Ортопедическая подушка с эффектом памяти',brand:'SleepWell',color:'Белый',feat:'Memory foam, эргономичная волна, съёмный чехол, 60×40 см',utp:'1) Memory foam — запоминает форму головы 2) Эргономичная волна — поддержка шеи 3) Съёмный чехол — легко стирать 4) Гипоаллергенный материал',aud:'Взрослые 25-65, проблемы со сном и шеей',prob:'Болит шея, плохой сон, старая подушка',mat:'Пена с эффектом памяти, чехол: бамбуковое волокно',bundle:'Подушка, чехол, сумка для хранения'},
+{k:'sunglasses',e:'🕶️',n:'Солнцезащитные очки',cat:'clothing',prod:'Поляризационные солнцезащитные очки',brand:'OptiVision',color:'Чёрный / золотая оправа',feat:'Поляризация, UV400, TR90 оправа, в футляре',utp:'1) Поляризация — без бликов за рулём 2) UV400 — полная защита от ультрафиолета 3) Оправа TR90 — лёгкая и гибкая 4) Стильный унисекс-дизайн',aud:'Мужчины и женщины 20-50, водители',prob:'Блики мешают за рулём, дешёвые очки не защищают',mat:'Линзы: TAC поляризационные, оправа: TR90',bundle:'Очки, футляр, салфетка из микрофибры'},
+{k:'organizer',e:'🗂️',n:'Органайзер для косметики',cat:'home',prod:'Органайзер для косметики вращающийся',brand:'BeautyBox',color:'Прозрачный / розовый',feat:'Вращение 360°, 3 яруса, акрил, 20+ отделений',utp:'1) Вращение 360° — всё под рукой 2) 3 яруса — вмещает всю косметику 3) Прозрачный акрил — видно содержимое 4) Легко мыть, не желтеет',aud:'Женщины 18-50, бьюти-рутина',prob:'Косметика разбросана, ничего не найти',mat:'Акрил (PMMA)',bundle:'Органайзер в разобранном виде, инструкция'},
+{k:'thermos',e:'☕',n:'Термос 500 мл',cat:'home',prod:'Термос из нержавеющей стали 500 мл',brand:'HotCold',color:'Чёрный матовый',feat:'Нержавейка 18/8, двойные стенки, 12 ч тепло, 24 ч холод',utp:'1) 12 ч горячего и 24 ч холодного 2) Нержавейка 18/8 — без привкуса 3) Вакуумная изоляция 4) Компактный — помещается в подстаканник авто',aud:'Офисные работники, путешественники 20-55',prob:'Кофе остывает, нет термоса в дорогу',mat:'Нержавеющая сталь 18/8, силиконовое уплотнение',bundle:'Термос, чехол, щётка для мытья'},
+{k:'charger',e:'🔌',n:'Быстрая зарядка GaN',cat:'electronics',prod:'GaN зарядное устройство 65W',brand:'ChargeFast',color:'Белый',feat:'GaN 65W, 3 порта, USB-C PD + USB-A, складная вилка',utp:'1) GaN — мощность 65W в миниатюрном корпусе 2) 3 порта — заряжай 3 устройства одновременно 3) USB-C PD — ноутбук за 1 час 4) Складная вилка — удобно в дорогу',aud:'Владельцы гаджетов, путешественники 18-50',prob:'Куча зарядок, медленная зарядка, разряжается в дороге',mat:'GaN-чип, корпус PC+ABS',bundle:'Зарядка, кабель USB-C, инструкция'},
+{k:'petbed',e:'🐾',n:'Лежанка для собак',cat:'pet',prod:'Ортопедическая лежанка для собак',brand:'PetComfort',color:'Серый',feat:'Memory foam, съёмный чехол, нескользящее дно, размер M (60×45)',utp:'1) Memory foam — поддержка суставов питомца 2) Съёмный чехол — стирка в машинке 3) Нескользящее дно 4) Подходит для средних пород до 15 кг',aud:'Владельцы собак средних пород',prob:'Собака спит на полу, старая подстилка износилась',mat:'Memory foam, велюровый чехол, антискольз ткань',bundle:'Лежанка, чехол (надет)'},
+{k:'vitamins',e:'💊',n:'Витамин D3 + K2',cat:'beauty',prod:'Витамин D3 2000 МЕ + К2, 60 капсул',brand:'VitaBalance',color:'Белая банка',feat:'D3 2000 МЕ + K2 100 мкг, 60 капсул, растительные, ЕАС',utp:'1) Связка D3+K2 — усвоение кальция 2) 2000 МЕ — рекомендованная дозировка 3) Растительные капсулы — подходят вегетарианцам 4) Сертификат ЕАС',aud:'Взрослые 20-65, ЗОЖ',prob:'Дефицит витамина D, хрупкие кости',mat:'Холекальциферол, менахинон-7, масло MCT',bundle:'Банка 60 капсул, инструкция'}
+];
+
+/* RENDER PRESETS */
+const presetGrid=document.getElementById('presetGrid');
+presets.forEach(p=>{
+const d=document.createElement('div');d.className='pcard';
+d.innerHTML=`<div class="emoji">${p.e}</div><div class="pname">${p.n}</div><div class="pcat">${catM[p.cat]||p.cat}</div>`;
+d.addEventListener('click',()=>applyPreset(p.k));
+presetGrid.appendChild(d);
+});
+
+function applyPreset(k){
+const p=presets.find(x=>x.k===k);if(!p)return;
+// 3-in-1
+v('t_prod',p.prod);v('t_brand',p.brand);v('t_color',p.color);s('t_cat',p.cat);v('t_feat',p.feat);v('t_utp',p.utp);v('t_aud',p.aud);v('t_prob',p.prob);v('t_mat',p.mat);v('t_bundle',p.bundle);
+// main
+v('m_prod',p.prod);v('m_color',p.color);v('m_utp',p.utp);
+// infographic
+v('i_prod',p.prod);v('i_brand',p.brand);v('i_feat',p.feat);v('i_aud',p.aud);v('i_prob',p.prob);
+// card text
+v('x_prod',p.prod);v('x_feat',p.feat);
+// carousel
+v('c_prod',p.prod);v('c_feat',p.feat);
+switchTab('triple');
+toast('✓ Шаблон «'+p.n+'» загружен → 3-в-1');
+}
+function v(id,val){const el=document.getElementById(id);if(el)el.value=val||''}
+function s(id,val){const el=document.getElementById(id);if(el){for(let o of el.options){if(o.value===val){o.selected=true;break}}}}
+
+/* ====== GENERATION: 3-IN-1 ====== */
+function genTriple(){
+const prod=gv('t_prod');if(!prod){toast('⚠ Укажите товар');return}
+const brand=gv('t_brand'),color=gv('t_color'),cat=catM[gv('t_cat')]||'',feat=gv('t_feat'),utp=gv('t_utp'),aud=gv('t_aud'),prob=gv('t_prob'),mat=gv('t_mat'),bundle=gv('t_bundle');
+const stl=styleM[gv('t_style')]||'студийная съёмка',bg=bgM[gv('t_bg')]||'белый фон',light=lightM[gv('t_light')]||'мягкое освещение';
+const slides=parseInt(gv('t_slides'))||6;
+const angle=angleM[gv('t_angle')]||'';
+const font=fontM[gv('t_font')]||'';
+const palette=gv('t_palette'),extra=gv('t_extra');
+const allText=prod+' '+brand+' '+feat+' '+utp;
+const warns=checkBanned(allText);
+
+// 1) PHOTO PROMPT
+let photo=`Фотореалистичная ${stl} для карточки товара Wildberries.\n\nТовар: ${prod}${brand?' ('+brand+')':''}${color?', цвет: '+color:''}.\n`;
+photo+=`Фон: ${bg}. Освещение: ${light}.`;
+if(angle)photo+=` Ракурс: ${angle}.`;
+photo+=`\n\nТовар показан полностью, крупно, в центре кадра. Детали и текстуры чётко видны.`;
+if(feat)photo+=`\nОсобенности на фото: ${feat}.`;
+if(palette)photo+=`\nЦветовая палитра: ${palette}.`;
+if(extra)photo+=`\nДополнительно: ${extra}.`;
+photo+=`\n\nФормат: 3:4 (900×1200 px). Параметры: камера Canon R5, объектив 85mm f/1.4, ISO 100.`;
+photo+=`\n\n⛔ Запрещено: водяные знаки, логотипы сторонних брендов, текст «скидка/акция/гарантия», контактные данные. Иностранные надписи дублировать на русском (168-ФЗ).`;
+
+// 2) SEO TITLE + DESCRIPTION
+const feats=feat?feat.split(',').map(x=>x.trim()).filter(Boolean):[];
+let seo=`══════ РОЛЬ AI-ЭКСПЕРТА ══════\nТы — эксперт по карточкам товаров Wildberries.\nЗадача: создать продающий заголовок с SEO-ключами, описание, буллеты.\nПравила: без кликбейта, без «лучший/№1/гарантируем 100%», без медицинских обещаний. Кратко, конкретно, коммерчески.\n\n`;
+seo+=`══════ SEO-ЗАГОЛОВОК ══════\n`;
+seo+=`${prod}${brand?' '+brand:''}${color?' '+color:''}`;
+if(feats.length>0)seo+=` | ${feats.slice(0,3).join(', ')}`;
+if(aud)seo+=` | для ${aud}`;
+seo+=`\n\n══════ ОПИСАНИЕ (2-3 абзаца) ══════\n`;
+seo+=`${prod}${brand?' от '+brand:''} — это ${prob?'решение проблемы: '+prob+'. ':'надёжный выбор. '}`;
+if(feats.length>0)seo+=`Ключевые особенности: ${feats.join(', ')}. `;
+if(utp)seo+=`\n\n${utp.replace(/\d+\)/g,'\n•').trim()}`;
+seo+=`\n\n══════ 5-7 БУЛЛЕТОВ ПРЕИМУЩЕСТВ ══════\n`;
+const utpArr=utp?utp.split(/\d+\)/).map(x=>x.trim()).filter(Boolean):feats;
+utpArr.forEach((u,i)=>{if(i<7)seo+=`• ${u}\n`});
+if(mat)seo+=`• Материал: ${mat}\n`;
+if(bundle)seo+=`• Комплектация: ${bundle}\n`;
+seo+=`\n══════ ХАРАКТЕРИСТИКИ ══════\n`;
+if(cat)seo+=`Категория: ${cat}\n`;
+if(brand)seo+=`Бренд: ${brand}\n`;
+if(color)seo+=`Цвет: ${color}\n`;
+if(mat)seo+=`Материал: ${mat}\n`;
+if(bundle)seo+=`Комплектация: ${bundle}\n`;
+feats.forEach(f=>seo+=`• ${f}\n`);
+seo+=`\n══════ SEO-КЛЮЧИ ══════\n`;
+const keys=[prod,brand,cat,...feats.slice(0,5)].filter(Boolean);
+seo+=keys.join(', ')+'\n';
+
+// 3) INFOGRAPHIC SLIDES
+const slideIdeas=[
+{title:'Слайд 1 — Главное фото',desc:`${prod} крупным планом на ${bg}. ${light}. Товар в центре, видны все детали.`},
+{title:'Слайд 2 — Ключевые преимущества',desc:`Инфографика: 3-4 иконки с подписями: ${utpArr.slice(0,4).join('; ')}. ${font?'Шрифт: '+font+'.':''}`},
+{title:'Слайд 3 — Сценарий использования',desc:`Lifestyle фото: ${prod} в реальной ситуации${aud?', целевая аудитория: '+aud:''}. Естественное освещение, уютная обстановка.`},
+{title:'Слайд 4 — Характеристики',desc:`Инфографика с параметрами: ${feats.slice(0,4).join(', ')}. Стрелки/указатели к частям товара.`},
+{title:'Слайд 5 — Комплектация',desc:`Flat lay раскладка: ${bundle||'все предметы комплекта'}. Каждый элемент подписан. Белый фон.`},
+{title:'Слайд 6 — Сравнение / Размеры',desc:`Инфографика «до/после» или размерная сетка. ${prob?'Проблема: '+prob+' → Решение: '+prod+'.':''}`},
+{title:'Слайд 7 — Материалы / Состав',desc:`Макро-фото текстуры${mat?': '+mat:''}. Стрелки к элементам конструкции.`},
+{title:'Слайд 8 — Гарантия и уход',desc:`Инфографика с иконками: инструкция по уходу, условия хранения, срок службы. Чистый дизайн.`}
+];
+let infographic='';
+for(let i=0;i<slides&&i<slideIdeas.length;i++){
+const sl=slideIdeas[i];
+infographic+=`━━━ ${sl.title} ━━━\n`;
+infographic+=`Промт для Nano Banana:\nФотореалистичная инфографика для Wildberries. ${sl.desc}\nФормат: 3:4 (900×1200 px). Без водяных знаков, без запрещённых слов. 168-ФЗ.\n\n`;
+}
+
+// Show output
+const panes=[
+{label:'📸 Промт фото',content:photo},
+{label:'📝 SEO + Текст',content:seo},
+{label:'📊 Инфографика ('+slides+' слайдов)',content:infographic}
+];
+showOutput('Результат 3-в-1: '+prod,panes,warns);
+toast('✓ Сгенерировано 3-в-1');
+}
+
+/* ====== GENERATION: MAIN PHOTO ====== */
+function genMain(){
+const prod=gv('m_prod');if(!prod){toast('⚠ Укажите товар');return}
+const color=gv('m_color'),stl=styleM[gv('m_style')]||'студийная',bg=bgM[gv('m_bg')]||'белый',light=lightM[gv('m_light')]||'мягкое',utp=gv('m_utp');
+let txt=`Фотореалистичная ${stl} для карточки Wildberries.\nТовар: ${prod}${color?', '+color:''}.\nФон: ${bg}. Освещение: ${light}.\nТовар крупно в центре, все детали видны.`;
+if(utp)txt+=`\nАкценты: ${utp}.`;
+txt+=`\nФормат: 3:4 (900×1200 px). Камера Canon R5, 85mm f/1.4.\n⛔ Без водяных знаков, запрещённых слов, контактов. 168-ФЗ.`;
+showOutput('Промт главного фото',[{label:'Промт',content:txt}],checkBanned(prod+' '+utp));
+}
+
+/* ====== GENERATION: INFOGRAPHIC ====== */
+function genInfographic(){
+const prod=gv('i_prod');if(!prod){toast('⚠ Укажите товар');return}
+const brand=gv('i_brand'),feat=gv('i_feat'),aud=gv('i_aud'),prob=gv('i_prob'),tone=toneM[gv('i_tone')]||'нейтральная';
+let role=`══════ СИСТЕМНЫЙ ПРОМТ ══════\nРоль: Ты — эксперт по карточкам товаров Wildberries 2026.\nТональность: ${tone}.\nТовар: ${prod}${brand?' ('+brand+')':''}.\n${aud?'Аудитория: '+aud+'.':''}\n${prob?'Проблема: '+prob+'.':''}\n\nЗадача: создать SEO-заголовок, описание (2-3 абзаца), 5-7 буллетов преимуществ, характеристики, SEO-ключи, идеи для инфографики (5-8 слайдов).\n\nПравила: без кликбейта, без «лучший/№1/гарантируем/скидка/акция», без медицинских обещаний. 168-ФЗ.\n`;
+role+=`\nОсобенности: ${feat||'не указаны'}.\n`;
+role+=`\nФормат ответа:\n1. SEO-Заголовок\n2. Описание (2-3 абзаца)\n3. 5-7 буллетов преимуществ\n4. Характеристики\n5. SEO-ключи\n6. Идеи для инфографики`;
+showOutput('Полный контент: '+prod,[{label:'Системный промт',content:role}],checkBanned(prod+' '+feat));
+}
+
+/* ====== GENERATION: CARD TEXT ====== */
+function genCardText(){
+const prod=gv('x_prod');if(!prod){toast('⚠ Укажите товар');return}
+const feat=gv('x_feat'),tone=toneM[gv('x_tone')]||'нейтральная',mode=modeM[gv('x_mode')]||'';
+let txt=`══════ ТЕКСТ КАРТОЧКИ ══════\nТовар: ${prod}.\nТональность: ${tone}.\nСтиль: ${mode}.\n\nСоздай:\n1) SEO-заголовок с ключевыми словами\n2) Описание 2-3 абзаца (${mode.toLowerCase()})\n3) 5-7 буллетов преимуществ — фокус на выгодах покупателя\n4) Характеристики (таблица или список)\n5) SEO-ключевые слова\n\nОсобенности: ${feat||'не указаны'}.\n\nПравила WB 2026: без «лучший/№1/гарантируем/скидка/акция», без кликбейта, без медицинских обещаний. 168-ФЗ.`;
+showOutput('Текст карточки: '+prod,[{label:'Промт',content:txt}],checkBanned(prod+' '+feat));
+}
+
+/* ====== GENERATION: CAROUSEL ====== */
+function genCarousel(){
+const prod=gv('c_prod');if(!prod){toast('⚠ Укажите товар');return}
+const feat=gv('c_feat');
+const selected=[...document.querySelectorAll('#carChips .chip.on')].map(c=>c.dataset.id);
+if(!selected.length){toast('⚠ Выберите типы слайдов');return}
+let txt='';
+selected.forEach((id,i)=>{
+const s=slideTypes.find(x=>x.id===id);
+txt+=`━━━ Слайд ${i+1}: ${s.label} ━━━\n`;
+txt+=`Фотореалистичная инфографика для Wildberries. Товар: ${prod}. Тип слайда: ${s.label.toLowerCase()}.`;
+if(feat)txt+=` Особенности: ${feat}.`;
+txt+=`\nФормат: 3:4 (900×1200). Без водяных знаков. 168-ФЗ.\n\n`;
+});
+showOutput('Карусель: '+prod,[{label:'Промты слайдов',content:txt}],checkBanned(prod+' '+feat));
+}
+
+/* ====== OUTPUT SYSTEM ====== */
+function showOutput(title,panes,warns){
+const sec=document.getElementById('outSec');sec.classList.add('show');
+document.getElementById('outTitle').textContent=title;
+const tabsEl=document.getElementById('outTabs');
+const panesEl=document.getElementById('outPanes');
+tabsEl.innerHTML='';panesEl.innerHTML='';
+panes.forEach((p,i)=>{
+const btn=document.createElement('button');btn.className='out-tab'+(i===0?' active':'');btn.textContent=p.label;
+btn.addEventListener('click',()=>{
+tabsEl.querySelectorAll('.out-tab').forEach(x=>x.classList.remove('active'));
+panesEl.querySelectorAll('.out-pane').forEach(x=>x.classList.remove('active'));
+btn.classList.add('active');panesEl.children[i].classList.add('active');
+});
+tabsEl.appendChild(btn);
+const pane=document.createElement('div');pane.className='out-pane'+(i===0?' active':'');
+pane.innerHTML=`<button class="copy-b" onclick="copyPane(this)">Копировать</button><pre>${escHtml(p.content)}</pre>`;
+panesEl.appendChild(pane);
+});
+const warnEl=document.getElementById('outWarn');
+warnEl.innerHTML=warns&&warns.length?`<div class="warn">⚠ Обнаружены запрещённые слова WB 2026: <b>${warns.join(', ')}</b>. Удалите их перед публикацией.</div>`:'';
+sec.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+/* ====== UTILITIES ====== */
+function gv(id){const el=document.getElementById(id);return el?el.value.trim():''}
+function escHtml(t){return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function copyPane(btn){const pre=btn.parentElement.querySelector('pre');navigator.clipboard.writeText(pre.textContent).then(()=>toast('✓ Скопировано в буфер')).catch(()=>toast('⚠ Не удалось скопировать'))}
+
+function clearAll(){
+document.querySelectorAll('input,textarea').forEach(el=>el.value='');
+document.querySelectorAll('select').forEach(el=>el.selectedIndex=0);
+document.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));
+document.getElementById('outSec').classList.remove('show');
+toast('✓ Все поля очищены');
+}
+
+function exportAll(){
+const panes=document.querySelectorAll('.out-pane pre');
+if(!panes.length){toast('⚠ Сначала сгенерируйте контент');return}
+let text=`LariaM."Promt WB-card" v4.2\nДата: ${new Date().toLocaleDateString('ru-RU')}\nКонтакт: semiramida7@bk.ru\n${'═'.repeat(50)}\n\n`;
+const tabs=document.querySelectorAll('.out-tab');
+panes.forEach((p,i)=>{text+=`▸ ${tabs[i]?tabs[i].textContent:'Блок '+(i+1)}\n${'-'.repeat(40)}\n${p.textContent}\n\n`});
+const blob=new Blob([text],{type:'text/plain;charset=utf-8'});
+const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='WB-card-promt-'+Date.now()+'.txt';a.click();
+toast('✓ Файл экспортирован');
+}
+
+/* HOTKEY: Ctrl+Enter */
+document.addEventListener('keydown',e=>{
+if(e.ctrlKey&&e.key==='Enter'){
+const activeTab=document.querySelector('.tc.active');
+if(activeTab){
+const id=activeTab.id;
+if(id==='tab-triple')genTriple();
+else if(id==='tab-main')genMain();
+else if(id==='tab-infographic')genInfographic();
+else if(id==='tab-cardtext')genCardText();
+else if(id==='tab-carousel')genCarousel();
+}
+}
+});
+</script>
+</body>
+</html>
